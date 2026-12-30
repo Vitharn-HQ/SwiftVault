@@ -10,8 +10,8 @@ app = FastAPI(title="SwiftVault Security Engine", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -59,6 +59,9 @@ class MultiSigWallet:
         ).hexdigest()
         
         tx.tx_id = tx_hash
+        if not 1 <= tx.required_signatures <= sum(1 for member in self.members.values() if member["is_active"]):
+            raise HTTPException(status_code=422, detail="Invalid mock approval threshold")
+        tx.collected_signatures = []
         tx.status = "pending"
         tx.created_at = datetime.now().isoformat()
         self.transactions[tx_hash] = tx.dict()
@@ -70,8 +73,13 @@ class MultiSigWallet:
             raise HTTPException(status_code=404, detail="Transaction not found")
         
         tx = self.transactions[tx_id]
+        if member_id not in self.members or not self.members[member_id]["is_active"]:
+            raise HTTPException(status_code=403, detail="Unknown or inactive mock member")
+        if tx["status"] == "confirmed":
+            raise HTTPException(status_code=409, detail="Mock transaction already confirmed")
+        # This is a mock approval count, not cryptographic verification.
         if member_id not in tx["collected_signatures"]:
-            tx["collected_signatures"].append(signature)
+            tx["collected_signatures"].append(member_id)
         
         if len(tx["collected_signatures"]) >= tx["required_signatures"]:
             tx["status"] = "ready_to_execute"
@@ -186,4 +194,4 @@ async def get_metrics():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8007)
+    uvicorn.run(app, host="127.0.0.1", port=8007)

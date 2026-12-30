@@ -1,3 +1,7 @@
+> **Lab demonstration — not production.** Mock wallet approval workflow; no real keys, funds or cryptographic protection. Backend-independent demonstration UI: existing frontend uses local synthetic data; any separately supplied backend is a separate prototype. Original conceptual claims and benchmark figures below are unverified. [Engineering audit and limitations](docs/LABS_AUDIT.md).
+
+**Frontend local preview:** `cd code/frontend && npm install && npm run dev` (sample data only).
+
 # SwiftVault
 # Multi-sig Crypto Asset Management for Families
 
