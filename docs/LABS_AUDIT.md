@@ -37,3 +37,7 @@ Use sample data only. Do not submit credentials, private data or real transactio
 ## Limitations and next work
 
 No production authentication, privacy/security review, real integrations, live hardware, real benchmark, accessibility audit, sustained load test, compliance review, or user acceptance has been established. Original conceptual architecture/marketing and performance figures are not evidence of a working production product. Do not rely on this app for operational, clinical, financial, legal or safety-critical decisions. Existing APIs use mock state; avoid public exposure. 
+
+### Supplemental Chromium UI smoke
+
+Verified local automatic-JSX esbuild bundle and Tailwind CSS in Chromium through Playwright with all network requests blocked, 390×844 viewport. Fixed narrow-screen overflow via scoped responsive layouts and wrapping; no new clipping or hidden content. Rendered demo notice and content, zero unhandled page errors, no horizontal document overflow, no out-of-viewport offending elements, zero blocked network requests. This is an initial render smoke test, not exhaustive interaction, device or production validation.

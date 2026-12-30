@@ -53,7 +53,7 @@ function App() {
         animate={{ opacity: 1, y: 0 }}
         className="max-w-7xl mx-auto"
       >
-        <header className="flex items-center justify-between mb-8">
+        <header className="flex flex-wrap gap-4 items-center justify-between mb-8">
           <div className="flex items-center gap-3">
             <div className="p-3 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600">
               <Shield className="w-8 h-8 text-white" />
@@ -65,8 +65,7 @@ function App() {
               <p className="text-gray-400 text-sm">Multi-sig Crypto Asset Management for Families</p>
             </div>
           </div>
-          <div className="flex gap-2">
-            {['dashboard', 'vault', 'transactions'].map(tab => (
+          <div className="flex flex-wrap gap-2 min-w-0">{['dashboard', 'vault', 'transactions'].map(tab => (
               <motion.button
                 key={tab}
                 whileHover={{ scale: 1.05 }}
@@ -139,7 +138,7 @@ function App() {
                       />
                     </PieChart>
                   </ResponsiveContainer>
-                  <div className="flex justify-center gap-4 mt-4">
+                  <div className="flex flex-wrap justify-center gap-4 mt-4">
                     {pieData.map((item, i) => (
                       <div key={i} className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
@@ -164,7 +163,7 @@ function App() {
                       <motion.div
                         key={i}
                         whileHover={{ scale: 1.02 }}
-                        className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between"
+                        className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-wrap gap-2 items-center justify-between"
                       >
                         <div className="flex items-center gap-3">
                           <div className={`w-3 h-3 rounded-full ${member.status === 'online' ? 'bg-green-500' : 'bg-gray-500'}`} />
@@ -196,7 +195,7 @@ function App() {
                       key={i}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-between"
+                      className="p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex flex-wrap gap-2 items-center justify-between"
                     >
                       <div className="flex items-center gap-4">
                         <div className="p-2 rounded-lg bg-yellow-500/20">
@@ -248,7 +247,7 @@ function App() {
                   <motion.div
                     key={i}
                     whileHover={{ scale: 1.02 }}
-                    className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between"
+                    className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-wrap gap-2 items-center justify-between"
                   >
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center font-bold">
